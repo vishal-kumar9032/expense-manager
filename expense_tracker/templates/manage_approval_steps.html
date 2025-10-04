@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Approval Steps for {{ rule.name }}{% endblock %}
+
+{% block content %}
+  <h2>Manage Approval Steps for "{{ rule.name }}"</h2>
+
+  <h3>Current Steps</h3>
+  <ul>
+    {% for step in steps %}
+      <li>
+        Sequence {{ step.sequence }}: {{ step.approver.username }}
+        <a href="{% url 'approval_step_delete' step.pk %}">Remove</a>
+      </li>
+    {% empty %}
+      <li>No approval steps defined yet.</li>
+    {% endfor %}
+  </ul>
+
+  <h3>Add New Step</h3>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Add Step</button>
+  </form>
+{% endblock %}

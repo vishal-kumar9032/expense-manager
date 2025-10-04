@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Approval Rule Configuration{% endblock %}
+
+{% block content %}
+  <h2>Approval Rule Configuration</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+  </form>
+
+  {% if object %}
+    <hr>
+    <h3><a href="{% url 'manage_approval_steps' rule_pk=object.pk %}">Manage Approval Steps</a></h3>
+  {% endif %}
+{% endblock %}

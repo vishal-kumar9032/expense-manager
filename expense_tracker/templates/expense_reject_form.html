@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}Reject Expense{% endblock %}
+
+{% block content %}
+  <h2>Reject Expense</h2>
+  <p>Please provide a reason for rejecting this expense.</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Reject</button>
+  </form>
+{% endblock %}

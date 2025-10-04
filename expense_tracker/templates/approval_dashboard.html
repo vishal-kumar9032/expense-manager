@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Approval Dashboard{% endblock %}
+
+{% block content %}
+  <h2>Pending Approvals</h2>
+  <ul>
+    {% for item in approvals_with_converted_amounts %}
+      <li>
+        {{ item.approval.expense.user.username }} - {{ item.approval.expense.date }} - {{ item.approval.expense.category }} -
+        {{ item.approval.expense.amount }} {{ item.approval.expense.currency }}
+        {% if item.converted_amount is not None %}
+          (approx. {{ item.converted_amount|floatformat:2 }} {{ item.manager_currency }})
+        {% endif %}
+        <a href="{% url 'process_approval' pk=item.approval.pk action='approve' %}">Approve</a>
+        <a href="{% url 'process_approval' pk=item.approval.pk action='reject' %}">Reject</a>
+      </li>
+    {% empty %}
+      <li>No pending approvals.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

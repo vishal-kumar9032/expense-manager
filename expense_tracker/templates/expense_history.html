@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Expense History{% endblock %}
+
+{% block content %}
+  <h2>Expense History</h2>
+  <a href="{% url 'expense_submit' %}">Submit New Expense</a>
+  <ul>
+    {% for expense in expenses %}
+      <li>
+        {{ expense.date }} - {{ expense.category }} - {{ expense.amount }} {{ expense.currency }} - {{ expense.status }}
+      </li>
+    {% endfor %}
+  </ul>
+{% endblock %}
